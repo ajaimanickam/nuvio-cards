@@ -1,0 +1,64 @@
+name: Refresh card art
+
+on:
+  schedule:
+    # Thursdays 00:53 UTC = 06:23 IST
+    - cron: "53 0 * * 4"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional comma list of kind/slug (e.g. actors/vijay,regional/tamil). Blank = all."
+        required: false
+        default: ""
+      force:
+        description: "Re-render even if the TMDB source image is unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compile Swift renderers
+        run: |
+          mkdir -p tools/bin
+          for n in card_gen card_gen_landscape card_border; do
+            xcrun swiftc -O "tools/$n.swift" -o "tools/bin/$n"
+          done
+
+      - name: Refresh cards from TMDB
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ -z "$TMDB_API_KEY" ]; then echo "::error::TMDB_API_KEY secret is not set"; exit 1; fi
+          args=()
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          [ "$FORCE" = "true" ] && args+=(--force)
+          python3 tools/refresh_cards.py "${args[@]}"
+
+      - name: Commit changed cards
+        run: |
+          git add -A actors actors_hover directors directors_hover regional regional_hover tools/card_sources.json
+          if git diff --cached --quiet; then
+            echo "No card changes."
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name=ajaimanickam -c user.email=ajaimanickam@users.noreply.github.com \
+            commit -m "Weekly card art refresh from TMDB ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,0 +1,424 @@
+{
+  "actors": [
+    {
+      "name": "Rajinikanth",
+      "slug": "rajinikanth",
+      "person_id": 91555
+    },
+    {
+      "name": "Kamal Haasan",
+      "slug": "kamal-haasan",
+      "person_id": 93193
+    },
+    {
+      "name": "Vijay",
+      "slug": "vijay",
+      "person_id": 91547
+    },
+    {
+      "name": "Ajith Kumar",
+      "slug": "ajith-kumar",
+      "person_id": 148360
+    },
+    {
+      "name": "Suriya",
+      "slug": "suriya",
+      "person_id": 85720
+    },
+    {
+      "name": "Dhanush",
+      "slug": "dhanush",
+      "person_id": 550165
+    },
+    {
+      "name": "Vikram",
+      "slug": "vikram",
+      "person_id": 93191
+    },
+    {
+      "name": "Sivakarthikeyan",
+      "slug": "sivakarthikeyan",
+      "person_id": 587982
+    },
+    {
+      "name": "Jayam Ravi",
+      "slug": "jayam-ravi",
+      "person_id": 237966
+    },
+    {
+      "name": "Karthi",
+      "slug": "karthi",
+      "person_id": 123066
+    },
+    {
+      "name": "Arya",
+      "slug": "arya",
+      "person_id": 130109
+    },
+    {
+      "name": "Silambarasan",
+      "slug": "silambarasan",
+      "person_id": 222760
+    },
+    {
+      "name": "Vijay Sethupathi",
+      "slug": "vijay-sethupathi",
+      "person_id": 1123766
+    },
+    {
+      "name": "Nayanthara",
+      "slug": "nayanthara",
+      "person_id": 91548
+    },
+    {
+      "name": "Trisha Krishnan",
+      "slug": "trisha-krishnan",
+      "person_id": 116925
+    },
+    {
+      "name": "Yogi Babu",
+      "slug": "yogi-babu",
+      "person_id": 1540764
+    },
+    {
+      "name": "Prabhas",
+      "slug": "prabhas",
+      "person_id": 237045
+    },
+    {
+      "name": "Chiranjeevi",
+      "slug": "chiranjeevi",
+      "person_id": 147079
+    },
+    {
+      "name": "Pawan Kalyan",
+      "slug": "pawan-kalyan",
+      "person_id": 237048
+    },
+    {
+      "name": "Mahesh Babu",
+      "slug": "mahesh-babu",
+      "person_id": 116924
+    },
+    {
+      "name": "Allu Arjun",
+      "slug": "allu-arjun",
+      "person_id": 108215
+    },
+    {
+      "name": "Nani",
+      "slug": "nani",
+      "person_id": 225387
+    },
+    {
+      "name": "Ram Charan",
+      "slug": "ram-charan",
+      "person_id": 147023
+    },
+    {
+      "name": "Nagarjuna Akkineni",
+      "slug": "nagarjuna-akkineni",
+      "person_id": 149958
+    },
+    {
+      "name": "Jr NTR",
+      "slug": "jr-ntr",
+      "person_id": 148037
+    },
+    {
+      "name": "Vijay Deverakonda",
+      "slug": "vijay-deverakonda",
+      "person_id": 1508809
+    },
+    {
+      "name": "Samantha Ruth Prabhu",
+      "slug": "samantha-ruth-prabhu",
+      "person_id": 225312
+    },
+    {
+      "name": "Rashmika Mandanna",
+      "slug": "rashmika-mandanna",
+      "person_id": 1752056
+    },
+    {
+      "name": "Mohanlal",
+      "slug": "mohanlal",
+      "person_id": 82732
+    },
+    {
+      "name": "Mammootty",
+      "slug": "mammootty",
+      "person_id": 124111
+    },
+    {
+      "name": "Fahadh Faasil",
+      "slug": "fahadh-faasil",
+      "person_id": 1072750
+    },
+    {
+      "name": "Yash",
+      "slug": "yash",
+      "person_id": 1293681
+    },
+    {
+      "name": "Puneeth Rajkumar",
+      "slug": "puneeth-rajkumar",
+      "person_id": 1333328
+    },
+    {
+      "name": "Kichcha Sudeepa",
+      "slug": "kichcha-sudeepa",
+      "person_id": 389604
+    },
+    {
+      "name": "Shiva Rajkumar",
+      "slug": "shiva-rajkumar",
+      "person_id": 1343007
+    },
+    {
+      "name": "Dhruva Sarja",
+      "slug": "dhruva-sarja",
+      "person_id": 1474037
+    },
+    {
+      "name": "Rakshit Shetty",
+      "slug": "rakshit-shetty",
+      "person_id": 1306152
+    },
+    {
+      "name": "Upendra",
+      "slug": "upendra",
+      "person_id": 1054336
+    },
+    {
+      "name": "Rishab Shetty",
+      "slug": "rishab-shetty",
+      "person_id": 1752058
+    },
+    {
+      "name": "Shah Rukh Khan",
+      "slug": "shah-rukh-khan",
+      "person_id": 35742
+    },
+    {
+      "name": "Aamir Khan",
+      "slug": "aamir-khan",
+      "person_id": 52763
+    },
+    {
+      "name": "Amitabh Bachchan",
+      "slug": "amitabh-bachchan",
+      "person_id": 35780
+    },
+    {
+      "name": "Salman Khan",
+      "slug": "salman-khan",
+      "person_id": 42802
+    },
+    {
+      "name": "Akshay Kumar",
+      "slug": "akshay-kumar",
+      "person_id": 35070
+    },
+    {
+      "name": "Ranbir Kapoor",
+      "slug": "ranbir-kapoor",
+      "person_id": 85034
+    },
+    {
+      "name": "Ranveer Singh",
+      "slug": "ranveer-singh",
+      "person_id": 224223
+    },
+    {
+      "name": "Alia Bhatt",
+      "slug": "alia-bhatt",
+      "person_id": 1108120
+    },
+    {
+      "name": "Deepika Padukone",
+      "slug": "deepika-padukone",
+      "person_id": 53975
+    },
+    {
+      "name": "Hrithik Roshan",
+      "slug": "hrithik-roshan",
+      "person_id": 78749
+    },
+    {
+      "name": "Ayushmann Khurrana",
+      "slug": "ayushmann-khurrana",
+      "person_id": 1033157
+    },
+    {
+      "name": "Vicky Kaushal",
+      "slug": "vicky-kaushal",
+      "person_id": 1469935
+    },
+    {
+      "name": "Kareena Kapoor Khan",
+      "slug": "kareena-kapoor-khan",
+      "person_id": 37233
+    },
+    {
+      "name": "Prosenjit Chatterjee",
+      "slug": "prosenjit-chatterjee",
+      "person_id": 150408
+    },
+    {
+      "name": "Dev",
+      "slug": "dev",
+      "person_id": 1020621
+    },
+    {
+      "name": "Jisshu Sengupta",
+      "slug": "jisshu-sengupta",
+      "person_id": 545144
+    }
+  ],
+  "directors": [
+    {
+      "name": "Mani Ratnam",
+      "slug": "mani-ratnam",
+      "person_id": 78747
+    },
+    {
+      "name": "Vetrimaaran",
+      "slug": "vetrimaaran",
+      "person_id": 550172
+    },
+    {
+      "name": "Shankar",
+      "slug": "shankar",
+      "person_id": 91552
+    },
+    {
+      "name": "Gautham Vasudev Menon",
+      "slug": "gautham-vasudev-menon",
+      "person_id": 120953
+    },
+    {
+      "name": "Lokesh Kanagaraj",
+      "slug": "lokesh-kanagaraj",
+      "person_id": 1592411
+    },
+    {
+      "name": "Bharathiraja",
+      "slug": "bharathiraja",
+      "person_id": 238027
+    },
+    {
+      "name": "K. Balachander",
+      "slug": "k-balachander",
+      "person_id": 237706
+    },
+    {
+      "name": "S. S. Rajamouli",
+      "slug": "s-s-rajamouli",
+      "person_id": 147021
+    },
+    {
+      "name": "Trivikram Srinivas",
+      "slug": "trivikram-srinivas",
+      "person_id": 116923
+    },
+    {
+      "name": "Sukumar",
+      "slug": "sukumar",
+      "person_id": 237051
+    },
+    {
+      "name": "Koratala Siva",
+      "slug": "koratala-siva",
+      "person_id": 1168111
+    },
+    {
+      "name": "Puri Jagannadh",
+      "slug": "puri-jagannadh",
+      "person_id": 119891
+    },
+    {
+      "name": "Prashanth Neel",
+      "slug": "prashanth-neel",
+      "person_id": 2182258
+    },
+    {
+      "name": "Hemanth M. Rao",
+      "slug": "hemanth-m-rao",
+      "person_id": 1635772
+    },
+    {
+      "name": "Pawan Kumar",
+      "slug": "pawan-kumar",
+      "person_id": 1153925
+    },
+    {
+      "name": "Sanjay Leela Bhansali",
+      "slug": "sanjay-leela-bhansali",
+      "person_id": 42804
+    },
+    {
+      "name": "Anurag Kashyap",
+      "slug": "anurag-kashyap",
+      "person_id": 85670
+    },
+    {
+      "name": "Zoya Akhtar",
+      "slug": "zoya-akhtar",
+      "person_id": 80386
+    },
+    {
+      "name": "Satyajit Ray",
+      "slug": "satyajit-ray",
+      "person_id": 12160
+    },
+    {
+      "name": "Rituparno Ghosh",
+      "slug": "rituparno-ghosh",
+      "person_id": 52264
+    },
+    {
+      "name": "Srijit Mukherji",
+      "slug": "srijit-mukherji",
+      "person_id": 1021526
+    }
+  ],
+  "regional": [
+    {
+      "slug": "tamil",
+      "title": "Tamil Cinema",
+      "subtitle": "New  Popular  Top Rated",
+      "original_language": "ta"
+    },
+    {
+      "slug": "malayalam",
+      "title": "Malayalam Cinema",
+      "subtitle": "New  Popular  Top Rated",
+      "original_language": "ml"
+    },
+    {
+      "slug": "telugu",
+      "title": "Telugu Cinema",
+      "subtitle": "New  Popular  Top Rated",
+      "original_language": "te"
+    },
+    {
+      "slug": "kannada",
+      "title": "Kannada Cinema",
+      "subtitle": "New  Popular  Top Rated",
+      "original_language": "kn"
+    },
+    {
+      "slug": "hindi",
+      "title": "Hindi Cinema",
+      "subtitle": "New  Popular  Top Rated",
+      "original_language": "hi"
+    },
+    {
+      "slug": "india-all-languages",
+      "title": "India",
+      "subtitle": "All Regional Languages",
+      "origin_country": "IN"
+    }
+  ]
+}
