@@ -15,9 +15,11 @@ If the TMDB source image is the same one the card was last built from
 hover images are rendered into a scratch dir, validated (JPEG, exact size,
 non-trivial file size) and only then moved over the existing files, keeping the
 same file names. Any failure leaves the old images in place and moves on.
-Before anything is kept, every card's normal and hover image are compared; if any
-pair shows different pictures the run stops and nothing is saved (--check runs
-only that comparison).
+Each card's new normal and hover image are compared before they replace the live
+files; a card whose pair shows different pictures keeps its old images and the
+run goes on with the rest. A last pass checks every card in the repo and puts any
+mismatched pair back to the last committed version. --check runs only that
+comparison (and fails if any pair differs).
 
 It never commits; the workflow commits only when files changed.
 """
@@ -306,6 +308,7 @@ def main():
         cards = json.load(fh)
     with open(SOURCES_FILE) as fh:
         sources = json.load(fh)
+    old_sources = json.loads(json.dumps(sources))
 
     bins = build_tools()
     stats = {"updated": 0, "unchanged": 0, "failed": 0}
@@ -346,6 +349,11 @@ def main():
                     src_img = os.path.join(scratch, f"src_{kind}_{slug}")
                     download_source(img_url, src_img, min_w, min_h)
                     base_jpg, hover_jpg = render_card(kind, slug, src_img, text_args, bins, scratch)
+                    # Guardrail, per card: the new normal and hover image must show the
+                    # same picture, or this card keeps last week's pair (others go ahead).
+                    d = pair_distance(base_jpg, hover_jpg, scratch)
+                    if d > PAIR_MAX_DISTANCE:
+                        raise RuntimeError(f"new normal and hover images differ ({d:.0f}); kept the old pair")
                     changed = install(kind, slug, base_jpg, hover_jpg)
                     sources[key] = {"source": src_path, **({"film": film} if film else {})}
                     stats["updated" if changed else "unchanged"] += 1
@@ -357,12 +365,25 @@ def main():
                     log(f"KEEP   {key}: {scrub(e)}")
                 time.sleep(0.05)
 
-        # Guardrail: the normal and hover image of every card must match. If any pair
-        # doesn't, nothing from this run is kept (the workflow commits nothing).
-        bad = check_pairs(cards, scratch)
-        if bad:
-            sys.exit("normal and hover images differ for: " + ", ".join(bad)
-                     + "\nNothing was saved; fix these cards and run again.")
+        # Final guardrail over every card in the repo: any pair that doesn't match is put
+        # back to the last committed version (both images), so it can never be published.
+        # Every other card is kept.
+        for item in check_pairs(cards, scratch):
+            key = item.split(" ")[0]
+            kind, slug = key.split("/")
+            files = [f"{kind}/{slug}.jpg", f"{kind}_hover/{slug}.jpg"]
+            restored = subprocess.run(["git", "-C", REPO, "checkout", "HEAD", "--", *files],
+                                      capture_output=True).returncode == 0
+            changed_keys.discard(key)
+            if key in old_sources:
+                sources[key] = old_sources[key]
+            else:
+                sources.pop(key, None)
+            stats["failed"] += 1
+            log(f"KEEP   {key}: normal and hover images differ {item.split(' ', 1)[1]}; "
+                + ("put back to the last published pair" if restored else "COULD NOT RESTORE"))
+            if not restored:
+                sys.exit(f"{key}: mismatched pair could not be restored; nothing should be committed")
 
     with open(SOURCES_FILE, "w") as fh:
         json.dump(sources, fh, indent=2, sort_keys=True, ensure_ascii=False)
