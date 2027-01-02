@@ -50,6 +50,9 @@ jobs:
           [ "$FORCE" = "true" ] && args+=(--force)
           python3 tools/refresh_cards.py "${args[@]}"
 
+      - name: Check every normal and hover image match
+        run: python3 tools/refresh_cards.py --check
+
       - name: Commit changed cards
         run: |
           git add -A actors actors_hover directors directors_hover regional regional_hover tools/card_sources.json

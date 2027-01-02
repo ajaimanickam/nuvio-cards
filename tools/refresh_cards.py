@@ -15,6 +15,9 @@ If the TMDB source image is the same one the card was last built from
 hover images are rendered into a scratch dir, validated (JPEG, exact size,
 non-trivial file size) and only then moved over the existing files, keeping the
 same file names. Any failure leaves the old images in place and moves on.
+Before anything is kept, every card's normal and hover image are compared; if any
+pair shows different pictures the run stops and nothing is saved (--check runs
+only that comparison).
 
 It never commits; the workflow commits only when files changed.
 """
@@ -25,6 +28,7 @@ import json
 import os
 import shutil
 import ssl
+import struct
 import subprocess
 import sys
 import tempfile
@@ -42,6 +46,8 @@ TMDB_API = "https://api.themoviedb.org/3"
 TMDB_IMG = "https://image.tmdb.org/t/p"
 CORAL = ("228", "103", "103")
 JPEG_QUALITY = "82"
+# A normal/hover pair further apart than this (0-255 scale) is two different pictures.
+PAIR_MAX_DISTANCE = 12
 
 # kind -> (width, height, minimum plausible JPEG size in bytes)
 EXPECTED = {
@@ -157,6 +163,49 @@ def download_source(url, dest, min_w, min_h):
         raise RuntimeError(f"source too small: {info[1]}x{info[2]}")
 
 
+def _thumb(path, scratch):
+    """Centre 70% of an image, shrunk to a tiny RGB grid, for comparing two cards."""
+    info = image_info(path)
+    if not info:
+        raise RuntimeError(f"cannot read {os.path.basename(path)}")
+    _, w, h = info
+    tw, th = (32, 18) if w > h else (16, 24)
+    out = os.path.join(scratch, f"thumb_{abs(hash(path))}.bmp")
+    run(["sips", "-s", "format", "bmp", "-c", str(int(h * 0.7)), str(int(w * 0.7)), path, "--out", out])
+    run(["sips", "-z", str(th), str(tw), out])
+    b = open(out, "rb").read()
+    off = struct.unpack_from("<I", b, 10)[0]
+    bw, bh = struct.unpack_from("<ii", b, 18)
+    bpp = struct.unpack_from("<H", b, 28)[0]
+    step, row = bpp // 8, ((bw * bpp + 31) // 32) * 4
+    return [b[off + y * row + x * step: off + y * row + x * step + 3]
+            for y in range(abs(bh)) for x in range(bw)]
+
+
+def pair_distance(a, b, scratch):
+    """Mean per-channel difference (0-255) of the centres of two images. The hover card
+    is the normal card plus a glow at the edges, so a matching pair scores ~0; two
+    different backdrops or photos score 30+."""
+    ta, tb = _thumb(a, scratch), _thumb(b, scratch)
+    return sum(abs(p - q) for x, y in zip(ta, tb) for p, q in zip(x, y)) / (len(ta) * 3)
+
+
+def check_pairs(cards, scratch):
+    """Guardrail: every card's normal and hover image must show the same picture.
+    Returns the list of mismatched card keys."""
+    bad = []
+    for kind in ("actors", "directors", "regional"):
+        for entry in cards[kind]:
+            base = os.path.join(REPO, kind, f"{entry['slug']}.jpg")
+            hover = os.path.join(REPO, f"{kind}_hover", f"{entry['slug']}.jpg")
+            if not (os.path.exists(base) and os.path.exists(hover)):
+                continue
+            d = pair_distance(base, hover, scratch)
+            if d > PAIR_MAX_DISTANCE:
+                bad.append(f"{kind}/{entry['slug']} ({d:.0f})")
+    return bad
+
+
 def render_card(kind, slug, src_img, text_args, bins, scratch):
     """Render normal + hover JPEGs into scratch and validate them. Returns both paths."""
     base_png = os.path.join(scratch, f"{slug}.png")
@@ -231,7 +280,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", default="", help="comma list of kind/slug to process, e.g. actors/vijay,regional/tamil")
     ap.add_argument("--force", action="store_true", help="re-render even if the TMDB source is unchanged")
+    ap.add_argument("--check", action="store_true",
+                    help="only check that every normal/hover pair matches, change nothing")
     args = ap.parse_args()
+    if args.check:
+        with open(os.path.join(TOOLS, "cards.json")) as fh:
+            cards = json.load(fh)
+        with tempfile.TemporaryDirectory(prefix="nuvio-cards-") as scratch:
+            bad = check_pairs(cards, scratch)
+        if bad:
+            sys.exit("normal and hover images differ for: " + ", ".join(bad))
+        log("all normal/hover pairs match")
+        return
 
     if not KEY:
         sys.exit("TMDB_API_KEY is not set")
@@ -250,6 +310,7 @@ def main():
     bins = build_tools()
     stats = {"updated": 0, "unchanged": 0, "failed": 0}
     used_backdrops = set()
+    changed_keys = set()
 
     with tempfile.TemporaryDirectory(prefix="nuvio-cards-") as scratch:
         for kind in ("actors", "directors", "regional"):
@@ -288,15 +349,26 @@ def main():
                     changed = install(kind, slug, base_jpg, hover_jpg)
                     sources[key] = {"source": src_path, **({"film": film} if film else {})}
                     stats["updated" if changed else "unchanged"] += 1
+                    if changed:
+                        changed_keys.add(key)
                     log(f"{'NEW   ' if changed else 'same   '}{key}  <- {src_path} {film}".rstrip())
                 except Exception as e:
                     stats["failed"] += 1
                     log(f"KEEP   {key}: {scrub(e)}")
                 time.sleep(0.05)
 
+        # Guardrail: the normal and hover image of every card must match. If any pair
+        # doesn't, nothing from this run is kept (the workflow commits nothing).
+        bad = check_pairs(cards, scratch)
+        if bad:
+            sys.exit("normal and hover images differ for: " + ", ".join(bad)
+                     + "\nNothing was saved; fix these cards and run again.")
+
     with open(SOURCES_FILE, "w") as fh:
         json.dump(sources, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write("\n")
+    if changed_keys:
+        log("changed: " + ", ".join(sorted(changed_keys)))
 
     log(f"\nupdated={stats['updated']} unchanged={stats['unchanged']} failed={stats['failed']}")
     if stats["failed"] and not stats["updated"] and not stats["unchanged"]:
