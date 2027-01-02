@@ -30,7 +30,7 @@
     "source": "/rzvvBQ0r6oiqDdzcsdTRB7jN4Rx.jpg"
   },
   "actors/dev": {
-    "source": "/5mBOEEyenbcHgxwAV0NCGNRHaxY.jpg"
+    "source": "/aH3jfUuULUGvWEXijgPommxJF80.jpg"
   },
   "actors/dhanush": {
     "source": "/xnGKntkTDURY5mJ0sOVRI3VIDsY.jpg"
@@ -75,13 +75,13 @@
     "source": "/wvoBULQimwguAGPOHZ8TDoy7jBJ.jpg"
   },
   "actors/nagarjuna-akkineni": {
-    "source": "/y6A79KaYhxRZ7OUsDm2dq2MFSm2.jpg"
+    "source": "/i42K59YZY2NbNfqxfo78YoFz6Bv.jpg"
   },
   "actors/nani": {
     "source": "/jfOH4sUWs3VXuGUlo0VLMYNRBQ4.jpg"
   },
   "actors/nayanthara": {
-    "source": "/sYUzvjsSsqeOgBblSzda6ZwwbEa.jpg"
+    "source": "/blZpbGHG3pEO9e1yiIxr0qENtWd.jpg"
   },
   "actors/pawan-kalyan": {
     "source": "/5vbrrJgkH79UV4PSQupwc8TFw8i.jpg"
@@ -150,13 +150,13 @@
     "source": "/zbQ1sDRVRHkroWwvrnqYKMerl66.jpg"
   },
   "actors/vijay-deverakonda": {
-    "source": "/gQ9PMGH43qtiX3GYHEHig6gLd9E.jpg"
+    "source": "/8oVIWyIoFUal8SJFnmCUtkkm1HP.jpg"
   },
   "actors/vijay-sethupathi": {
     "source": "/a3HWdfCAbplrvoMNEJCjnkbqqOo.jpg"
   },
   "actors/vikram": {
-    "source": "/o11aBHj4gFkTPgh6zsLHPq67b0b.jpg"
+    "source": "/c171LQMyHtULZC0RmuIHiiFDOjv.jpg"
   },
   "actors/yash": {
     "source": "/es8St0vl9otL1XAAZJKYmNpL3Wy.jpg"
@@ -228,21 +228,26 @@
     "source": "/ukj424TfDZCrRwYwQVAWl2nJ3ON.jpg"
   },
   "regional/hindi": {
-    "source": "/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg"
+    "film": "King",
+    "source": "/tInyP783MTHruydmJMSo7mfag1U.jpg"
   },
   "regional/india-all-languages": {
-    "source": "/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg"
+    "film": "Ramayana: Rise of a Legend",
+    "source": "/ks72NqTPhpupk207NXiqmZIQQVI.jpg"
   },
   "regional/kannada": {
     "source": "/tBRSSfgqOAq7YlG8udcoJIBm2FG.jpg"
   },
   "regional/malayalam": {
-    "source": "/zms3m4kVz7RXmobU1B0nhrvUEmP.jpg"
+    "film": "Cosmic Samson",
+    "source": "/ravPP5uoZIHsjp4ed6qw38MSOaw.jpg"
   },
   "regional/tamil": {
-    "source": "/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg"
+    "film": "Irandu Vaanam",
+    "source": "/hr0N6ce18nYY4TGjirYehHq3ANB.jpg"
   },
   "regional/telugu": {
-    "source": "/i0Y0wP8H6SRgjr6QmuwbtQbS24D.jpg"
+    "film": "Aakasamlo Oka Tara",
+    "source": "/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg"
   }
 }
